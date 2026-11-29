@@ -4,13 +4,15 @@
 [![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/yylt00-dev/best-physics-sandbox-game-20261129-0300/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 [![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/yylt00-dev/best-physics-sandbox-game-20261129-0300/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 
-Tumble Yard is a 2D physics sandbox game: build towers, bridges, pyramids and domino runs from balls, crates, planks and wheels, then knock them down with a wrecking ball and bombs — and pop all 5 golden stars. It has its own small rigid-body engine (circles and rotating boxes, SAT collision, impulse resolution with friction), a grab tool for dragging bodies around, a gravity slider from 0.2× to 2×, pause and reset, and synthesized sound effects. Open http://localhost:8080 after running the command below.
+Rubble Yard — a complete 2D physics sandbox game that runs offline in a desktop browser from static files. A custom rigid-body engine (circles and oriented boxes, gravity, collisions, stacking, friction, restitution) powers a night-time construction yard where you grab, fling, stack and smash parts. Three challenge levels — Tower Up (stack to the golden line), Bridge the Gap (roll a wheel onto the green pad) and Knockdown (blast every target block off its perch) — plus a free-play sandbox with unlimited parts, a build toolbar, synthesized sound effects, and a deterministic seeded world.
 
 ## Run it
 
 ```sh
 node serve.ts
 ```
+
+Then open http://localhost:8080 in a desktop browser. No build step, no network requests, no install.
 
 ---
 

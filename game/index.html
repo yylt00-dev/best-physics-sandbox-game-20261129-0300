@@ -1,63 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tumble Yard — Physics Sandbox</title>
+<title>Rubble Yard — a 2D physics sandbox game</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #22303c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  body { display: flex; flex-direction: column; }
-  #toolbar {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding: 8px 12px; background: #ffffff; border-bottom: 2px solid #cfd8de;
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0e1626;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
-  #toolbar h1 { font-size: 20px; margin: 0 8px 0 0; color: #22303c; white-space: nowrap; }
-  #toolbar h1 span { color: #ff7043; }
-  .group { display: flex; align-items: center; gap: 4px; }
-  .sep { width: 2px; height: 26px; background: #cfd8de; margin: 0 4px; }
-  button {
-    font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
-    padding: 7px 10px; border: 2px solid #cfd8de; border-radius: 8px;
-    background: #f4f7f9; color: #22303c; cursor: pointer;
+  #wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
   }
-  button:hover { border-color: #90a4ae; background: #eceff1; }
-  button.active { background: #ff7043; border-color: #e64a19; color: #fff; }
-  button.preset { background: #e3f2fd; border-color: #90caf9; }
-  button.preset:hover { background: #bbdefb; }
-  #gravity-wrap { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5b6b78; font-weight: 600; }
-  #gravity { width: 110px; accent-color: #ff7043; }
-  #score { font-weight: 700; font-size: 14px; color: #22303c; margin-left: auto; white-space: nowrap; }
-  #bodies { font-size: 13px; color: #5b6b78; font-weight: 600; white-space: nowrap; }
-  #hint { padding: 6px 14px; font-size: 13px; color: #e3f2fd; background: #37474f; }
-  #stage { flex: 1; display: flex; align-items: center; justify-content: center; background: #22303c; min-height: 0; }
-  #game { max-width: 100%; max-height: 100%; display: block; touch-action: none; cursor: crosshair; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  canvas {
+    display: block;
+    width: min(100vw, 177.78vh);
+    height: min(100vh, 56.25vw);
+    background: #0e1626;
+    cursor: crosshair;
+  }
+  #selftest {
+    position: fixed;
+    left: 8px;
+    bottom: 8px;
+    color: #7ddc7d;
+    font: 14px monospace;
+    margin: 0;
+    z-index: 10;
+  }
 </style>
 </head>
 <body>
-<div id="toolbar">
-  <h1>TUMBLE <span>YARD</span></h1>
-  <div class="group" id="tools"></div>
-  <div class="sep"></div>
-  <div class="group" id="presets"></div>
-  <div class="sep"></div>
-  <div id="gravity-wrap">
-    <label for="gravity">Gravity</label>
-    <input id="gravity" type="range" min="0.2" max="2" step="0.1" value="1">
-    <span id="gravity-label">1.0×</span>
-  </div>
-  <button type="button" id="pause-btn">Pause</button>
-  <button type="button" id="clear-btn">Clear</button>
-  <button type="button" id="reset-btn">Reset yard</button>
-  <span id="score">Score 0 · Stars 0/5</span>
-  <span id="bodies">Bodies 0</span>
-</div>
-<div id="hint">Drag bodies around</div>
-<div id="stage">
-  <canvas id="game" aria-label="Tumble Yard physics sandbox: build structures from balls, crates and planks, then knock them down and pop the five golden stars"></canvas>
-</div>
-<p id="status" role="status" aria-live="polite"></p>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<pre id="selftest"></pre>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
